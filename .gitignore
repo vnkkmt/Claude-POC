@@ -1,0 +1,44 @@
+# ---- Secrets (never commit) ----
+.env
+.env.*
+!.env.example
+appsettings.Production.json
+
+# ---- .NET ----
+bin/
+obj/
+*.user
+*.suo
+*.rsuser
+.vs/
+TestResults/
+*.trx
+coverage*.xml
+*.coverage
+
+# ---- Node / Angular ----
+node_modules/
+dist/
+.angular/
+coverage/
+npm-debug.log*
+yarn-error.log*
+
+# ---- Playwright ----
+playwright-report/
+test-results/
+blob-report/
+playwright/.cache/
+
+# ---- IDEs ----
+.idea/
+.vscode/*
+!.vscode/settings.json
+!.vscode/extensions.json
+!.vscode/launch.json
+!.vscode/tasks.json
+
+# ---- OS ----
+.DS_Store
+Thumbs.db
+desktop.ini
