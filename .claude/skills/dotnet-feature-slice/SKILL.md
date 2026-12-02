@@ -43,6 +43,9 @@ Packages: per the root CLAUDE.md, **state why** for each one you add. Don't add 
 | Application.Tests | `FluentAssertions`, `Microsoft.EntityFrameworkCore.Sqlite` | Assertions; real relational in-memory DB for handler tests |
 | Api.IntegrationTests | `Microsoft.AspNetCore.Mvc.Testing`, `Testcontainers.MsSql`, `FluentAssertions` | `WebApplicationFactory` + real SQL Server |
 
+Connection string: `ConnectionStrings:Default` from user-secrets or the `ConnectionStrings__Default`
+env var, never in a committed file (see `src/api/CLAUDE.md` → Database).
+
 Infrastructure also needs a `<ProjectReference>` to Domain only through Application (already the case). Don't add Infrastructure → Api references.
 
 ## 1. Entity: `src/TaskFlow.Domain/Entities/<Entity>.cs`
@@ -75,7 +78,7 @@ Write the tests before the handler. They must compile against the request/DTO ty
 
 - **Unit**: `tests/TaskFlow.Application.Tests/Features/<Area>/<UseCase>HandlerTests.cs`. One test class per handler. xUnit + FluentAssertions, SQLite in-memory context.
 - **Validator**: `tests/TaskFlow.Application.Tests/Features/<Area>/<UseCase>ValidatorTests.cs`.
-- **Integration**: `tests/TaskFlow.Api.IntegrationTests/<Area>/<Area>EndpointsTests.cs`, using the shared `TaskFlowApiFactory` (WebApplicationFactory + Testcontainers SQL Server). Cover:
+- **Integration**: `tests/TaskFlow.Api.IntegrationTests/<Area>/<Area>EndpointsTests.cs`, using the shared `TaskFlowApiFactory` (WebApplicationFactory + Testcontainers SQL Server; needs Docker Desktop running). Cover:
   - the happy path (status + body shape)
   - 400 with `ProblemDetails` validation errors
   - 404 for a missing resource
@@ -128,3 +131,4 @@ One folder per use case: `<UseCase>Command.cs` (or `Query`), `<UseCase>Handler.c
 - [ ] Endpoint thin, returns DTOs/ProblemDetails only, OpenAPI metadata set
 - [ ] Build clean, tests green, spec ticked, `gen:api` reminder given
 - [ ] Any new package justified in one line
+- [ ] No connection strings or secrets in committed files

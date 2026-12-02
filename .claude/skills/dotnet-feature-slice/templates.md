@@ -301,7 +301,7 @@ public static class DependencyInjection
         services.AddScoped<AuditableEntityInterceptor>();
 
         services.AddDbContext<TaskFlowDbContext>((sp, options) => options
-            .UseSqlServer(configuration.GetConnectionString("TaskFlow"))
+            .UseSqlServer(configuration.GetConnectionString("Default"))
             .AddInterceptors(sp.GetRequiredService<AuditableEntityInterceptor>()));
 
         services.AddScoped<IApplicationDbContext>(sp => sp.GetRequiredService<TaskFlowDbContext>());
@@ -367,7 +367,11 @@ app.Run();
 public partial class Program;
 ```
 
-Connection string `ConnectionStrings:TaskFlow` goes in `appsettings.Development.json` (pointing at the docker-compose SQL Server) or user-secrets. **Never put it in `appsettings.Production.json`.**
+Connection string `ConnectionStrings:Default` comes from user-secrets
+(`dotnet user-secrets set "ConnectionStrings:Default" "<conn>" --project src/TaskFlow.Api`)
+or the `ConnectionStrings__Default` environment variable. **Never put it in `appsettings*.json`
+or any committed file.** The SA password for the docker-compose SQL Server is in the git-ignored `.env`.
+Don't read or print `.env`.
 
 ---
 
@@ -574,7 +578,7 @@ public sealed class TaskFlowApiFactory : WebApplicationFactory<Program>, IAsyncL
     // Use whichever form gives no obsolete warning (warnings are errors here).
 
     protected override void ConfigureWebHost(IWebHostBuilder builder) =>
-        builder.UseSetting("ConnectionStrings:TaskFlow", _sql.GetConnectionString());
+        builder.UseSetting("ConnectionStrings:Default", _sql.GetConnectionString());
 
     public async Task InitializeAsync()
     {
@@ -596,6 +600,9 @@ public sealed class ApiCollection : ICollectionFixture<TaskFlowApiFactory>
     public const string Name = "Api";
 }
 ```
+
+Testcontainers needs **Docker Desktop running**. If integration tests fail with a Docker
+connection error, ask the user to start Docker rather than skipping the tests.
 
 The whole collection shares one container. Keep tests independent by using unique data per test (e.g. `$"Project {Guid.NewGuid():N}"`), not by relying on an empty DB.
 
