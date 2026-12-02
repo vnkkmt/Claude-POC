@@ -7,16 +7,11 @@ Purpose: a POC showing Claude Code features (skills, subagents, hooks, MCP, plug
 - `src/api/` — .NET 10 solution, Clean Architecture. See `src/api/CLAUDE.md`.
 - `src/web/` — Angular app, feature-based. See `src/web/CLAUDE.md`.
 - `docs/specs/` — one spec per feature. Start new specs from `docs/specs/_template.md`.
-- `docs/adr/` — architecture decisions.
-- `db/seed/` — seed data scripts.
 - Feature names match across backend and frontend (Projects, Tasks, Comments, Dashboard).
 
 ## Commands
 - Start DB: `docker compose up -d sqlserver`
 - API: `dotnet run --project src/api/src/TaskFlow.Api`
-- Web: `cd src/web && npm start`
-- Backend tests: `dotnet test src/api`
-- Frontend tests: `cd src/web && npm test`
 - E2E: `cd src/web && npx playwright test`
 - Regenerate API client after any endpoint change: `cd src/web && npm run gen:api`
 
