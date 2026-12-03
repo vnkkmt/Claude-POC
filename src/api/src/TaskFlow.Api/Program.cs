@@ -1,3 +1,4 @@
+using TaskFlow.Api.Endpoints;
 using TaskFlow.Application;
 using TaskFlow.Infrastructure;
 
@@ -22,6 +23,8 @@ app.UseHttpsRedirection();
 
 app.MapGet("/health", () => Results.Ok(new { status = "Healthy" }))
     .WithName("Health");
+
+app.MapProjectEndpoints();
 
 app.Run();
 
