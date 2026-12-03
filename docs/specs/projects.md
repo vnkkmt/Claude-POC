@@ -1,6 +1,6 @@
 # Spec: Projects
 
-- **Status:** Approved
+- **Status:** In progress
 - **Phase:** Phase 1
 - **Areas:** API `Features/Projects` · Web `features/projects`
 
@@ -19,37 +19,37 @@ Projects are the top-level container in TaskFlow: every task belongs to one (see
 
 **Create**
 
-- [ ] Given a valid name (1–100 chars after trimming) and an optional description (≤ 2000 chars), when I `POST /api/projects`, then I get `201` with a `Location` header and the `ProjectDto`, and `IsArchived` is `false`.
-- [ ] Given leading/trailing whitespace in name or description, when I create the project, then the stored values are trimmed.
-- [ ] Given an empty/whitespace name, a name over 100 chars, or a description over 2000 chars, when I create, then I get `400` `ValidationProblem` with an error keyed on the offending field.
-- [ ] Given a project named "Website" already exists (archived or not), when I create another named "Website", then I get `409` ProblemDetails and nothing is saved.
-- [ ] Given two create requests for the same new name arrive at the same time, when both pass the uniqueness check, then one gets `201` and the other gets `409` (from the unique-index violation), never a `500`.
-- [ ] Given a newly created project, when it is returned, then `updatedAt` equals `createdAt` (non-null).
+- [x] Given a valid name (1–100 chars after trimming) and an optional description (≤ 2000 chars), when I `POST /api/projects`, then I get `201` with a `Location` header and the `ProjectDto`, and `IsArchived` is `false`.
+- [x] Given leading/trailing whitespace in name or description, when I create the project, then the stored values are trimmed.
+- [x] Given an empty/whitespace name, a name over 100 chars, or a description over 2000 chars, when I create, then I get `400` `ValidationProblem` with an error keyed on the offending field.
+- [x] Given a project named "Website" already exists (archived or not), when I create another named "Website", then I get `409` ProblemDetails and nothing is saved.
+- [x] Given two create requests for the same new name arrive at the same time, when both pass the uniqueness check, then one gets `201` and the other gets `409` (from the unique-index violation), never a `500`.
+- [x] Given a newly created project, when it is returned, then `updatedAt` equals `createdAt` (non-null).
 
 **List**
 
-- [ ] Given several projects, when I `GET /api/projects?page=1&pageSize=10`, then I get `200` with `PagedResult<ProjectDto>` sorted by name ascending and correct `TotalCount`.
-- [ ] Given some archived projects, when I list without `includeArchived`, then archived projects are excluded; with `includeArchived=true` they are included.
-- [ ] Given `page < 1` or `pageSize` outside 1–100, when I list, then I get `400` `ValidationProblem`.
+- [x] Given several projects, when I `GET /api/projects?page=1&pageSize=10`, then I get `200` with `PagedResult<ProjectDto>` sorted by name ascending and correct `TotalCount`.
+- [x] Given some archived projects, when I list without `includeArchived`, then archived projects are excluded; with `includeArchived=true` they are included.
+- [x] Given `page < 1` or `pageSize` outside 1–100, when I list, then I get `400` `ValidationProblem`.
 
 **Get by id**
 
-- [ ] Given an existing project, when I `GET /api/projects/{id}`, then I get `200` with its `ProjectDto` (archived projects included).
-- [ ] Given an unknown id, when I get it, then I get `404` ProblemDetails.
+- [x] Given an existing project, when I `GET /api/projects/{id}`, then I get `200` with its `ProjectDto` (archived projects included).
+- [x] Given an unknown id, when I get it, then I get `404` ProblemDetails.
 
 **Update**
 
-- [ ] Given an existing, non-archived project, when I `PUT /api/projects/{id}` with a valid name and description, then I get `200` with the updated `ProjectDto`.
-- [ ] Given invalid name/description (same rules as create), when I update, then I get `400` `ValidationProblem`.
-- [ ] Given another project already uses the new name, when I update, then I get `409`.
-- [ ] Given an unknown id, when I update, then I get `404`.
-- [ ] Given an archived project, when I update it, then I get `409` (archived projects are read-only).
+- [x] Given an existing, non-archived project, when I `PUT /api/projects/{id}` with a valid name and description, then I get `200` with the updated `ProjectDto`.
+- [x] Given invalid name/description (same rules as create), when I update, then I get `400` `ValidationProblem`.
+- [x] Given another project already uses the new name, when I update, then I get `409`.
+- [x] Given an unknown id, when I update, then I get `404`.
+- [x] Given an archived project, when I update it, then I get `409` (archived projects are read-only).
 
 **Archive**
 
-- [ ] Given an existing project, when I `POST /api/projects/{id}/archive`, then I get `204` and it is marked archived.
-- [ ] Given an already-archived project, when I archive it again, then I get `204` (idempotent; nothing changes).
-- [ ] Given an unknown id, when I archive, then I get `404`.
+- [x] Given an existing project, when I `POST /api/projects/{id}/archive`, then I get `204` and it is marked archived.
+- [x] Given an already-archived project, when I archive it again, then I get `204` (idempotent; nothing changes).
+- [x] Given an unknown id, when I archive, then I get `404`.
 
 **UI**
 
