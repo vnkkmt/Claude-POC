@@ -1,8 +1,17 @@
+using TaskFlow.Application;
+using TaskFlow.Infrastructure;
+
 var builder = WebApplication.CreateBuilder(args);
 
 builder.Services.AddOpenApi();
+builder.Services.AddProblemDetails();            // RFC 7807 for every error response
+builder.Services.AddApplication();
+builder.Services.AddInfrastructure(builder.Configuration);
 
 var app = builder.Build();
+
+app.UseExceptionHandler();                       // unhandled exceptions → 500 ProblemDetails
+app.UseStatusCodePages();
 
 if (app.Environment.IsDevelopment())
 {
