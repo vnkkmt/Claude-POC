@@ -2,6 +2,7 @@ using Microsoft.Data.SqlClient;
 using Microsoft.EntityFrameworkCore;
 using TaskFlow.Application.Common.Abstractions;
 using TaskFlow.Application.Common.Exceptions;
+using TaskFlow.Domain.Entities;
 
 namespace TaskFlow.Infrastructure.Persistence;
 
@@ -10,6 +11,8 @@ public sealed class TaskFlowDbContext(DbContextOptions<TaskFlowDbContext> option
 {
     // SQL Server: 2601 = duplicate key in unique index, 2627 = unique/primary key constraint.
     private static readonly int[] UniqueViolationNumbers = [2601, 2627];
+
+    public DbSet<Project> Projects => Set<Project>();
 
     public override async Task<int> SaveChangesAsync(bool acceptAllChangesOnSuccess, CancellationToken cancellationToken = default)
     {
