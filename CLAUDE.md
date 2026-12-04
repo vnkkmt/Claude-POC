@@ -32,3 +32,4 @@ Purpose: a POC showing Claude Code features (skills, subagents, hooks, MCP, plug
 - Never commit secrets, `.env`, or `appsettings.Production.json`.
 - Never run destructive DB commands (`DROP`, `TRUNCATE`) outside `/db-reset` (command not created yet, so don't run them at all for now).
 - Never add a new NuGet or npm package without saying why.
+- Never commit unless asked. Suggest a Conventional Commit message instead.
