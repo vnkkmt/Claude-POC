@@ -2,6 +2,7 @@
 
 ## Structure
 - `core/` = app-wide singletons (auth, interceptors, layout, generated API client). Features may import from core; core never imports from features.
+- `core/errors/` = ProblemDetails type (re-exported from the generated client) and helpers that turn HTTP errors into messages and form errors. Features use it; it never imports from features.
 - `shared/` = presentational and reusable only. Never inject API services here.
 - `features/<area>/` always has: `pages/` (routed, smart), `components/` (inputs/outputs only), `data/` (store + service), `<area>.routes.ts`.
 - Every feature is lazy loaded from `app.routes.ts`.
