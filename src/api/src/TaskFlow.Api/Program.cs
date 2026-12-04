@@ -22,7 +22,8 @@ if (app.Environment.IsDevelopment())
 app.UseHttpsRedirection();
 
 app.MapGet("/health", () => Results.Ok(new { status = "Healthy" }))
-    .WithName("Health");
+    .WithName("Health")
+    .WithTags("Health");
 
 app.MapProjectEndpoints();
 
