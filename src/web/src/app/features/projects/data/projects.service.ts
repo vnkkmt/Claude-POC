@@ -1,6 +1,7 @@
-import { Injectable } from '@angular/core';
-import { EMPTY, Observable } from 'rxjs';
+import { inject, Injectable } from '@angular/core';
+import { Observable } from 'rxjs';
 import { CreateProjectRequest, PagedResultOfProjectDto, ProjectDto } from '../../../core/api/models';
+import { ProjectsService as ProjectsApi } from '../../../core/api/services';
 
 /** Create and update share a body shape (spec §6). */
 export type ProjectInput = CreateProjectRequest;
@@ -11,26 +12,29 @@ export interface ProjectListParams {
   includeArchived: boolean;
 }
 
-// SHELL (stage 2, red): public API only, so the specs compile. Implemented next.
+/** Thin wrapper over the generated client: the feature's only door to core/api. */
 @Injectable({ providedIn: 'root' })
 export class ProjectsService {
-  list(_params: ProjectListParams): Observable<PagedResultOfProjectDto> {
-    return EMPTY;
+  private readonly api = inject(ProjectsApi);
+
+  list({ page, pageSize, includeArchived }: ProjectListParams): Observable<PagedResultOfProjectDto> {
+    // The generated GetProjects$Params uses PascalCase names (from the API's [AsParameters] record).
+    return this.api.getProjects({ Page: page, PageSize: pageSize, IncludeArchived: includeArchived });
   }
 
-  get(_id: string): Observable<ProjectDto> {
-    return EMPTY;
+  get(id: string): Observable<ProjectDto> {
+    return this.api.getProjectById({ id });
   }
 
-  create(_body: ProjectInput): Observable<ProjectDto> {
-    return EMPTY;
+  create(body: ProjectInput): Observable<ProjectDto> {
+    return this.api.createProject({ body });
   }
 
-  update(_id: string, _body: ProjectInput): Observable<ProjectDto> {
-    return EMPTY;
+  update(id: string, body: ProjectInput): Observable<ProjectDto> {
+    return this.api.updateProject({ id, body });
   }
 
-  archive(_id: string): Observable<void> {
-    return EMPTY;
+  archive(id: string): Observable<void> {
+    return this.api.archiveProject({ id });
   }
 }
