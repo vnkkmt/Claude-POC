@@ -45,3 +45,5 @@
 - Integration tests: `tests/TaskFlow.Api.IntegrationTests` use WebApplicationFactory + Testcontainers SQL Server via a shared collection fixture (needs Docker Desktop running). Use unique data per test.
 - Concurrency (RowVersion → 409) tests are integration-only: SQLite doesn't generate `rowversion`.
 - Test names: `Method_Scenario_ExpectedResult`.
+
+First-time setup: `dotnet user-secrets set "ConnectionStrings:Default" "Server=localhost,1433;Database=TaskFlow;User Id=sa;Password=<.env password>;TrustServerCertificate=True"` (run in src/api/src/TaskFlow.Api), then `dotnet ef database update -p src/TaskFlow.Infrastructure -s src/TaskFlow.Api` (from src/api).
