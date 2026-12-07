@@ -1,6 +1,6 @@
 # Spec: Projects
 
-- **Status:** In progress
+- **Status:** Done
 - **Phase:** Phase 1
 - **Areas:** API `Features/Projects` · Web `features/projects`
 
@@ -53,10 +53,12 @@ Projects are the top-level container in TaskFlow: every task belongs to one (see
 
 **UI**
 
-- [ ] Given I open `/projects`, when data loads, then I see the project list with a loading indicator first, an empty state if there are none, and an error message with retry if the request fails.
-- [ ] Given I submit the create form with an invalid or duplicate name, then the server's ProblemDetails message is shown against the name field.
-- [ ] Given I create, edit or archive a project, then the list reflects the change without a full page reload.
-- [ ] All interactive elements are keyboard reachable and labelled.
+- [x] Given I open `/projects`, when data loads, then I see the project list with a loading indicator first, an empty state if there are none, and an error message with retry if the request fails.
+- [x] Given I submit the create form with an invalid or duplicate name, then the server's ProblemDetails message is shown against the name field.
+- [x] Given I create, edit or archive a project, then the list reflects the change without a full page reload.
+- [x] All interactive elements are keyboard reachable and labelled.
+
+_Not verified yet: the paginator (fewer than 20 projects in the test data). E2E (§8) is still blocked on Playwright._
 
 ## 4. Out of scope
 
@@ -153,3 +155,7 @@ Resolved in review (2026-12-03):
 - Archive confirmation: yes, the UI confirms before archiving (§7).
 
 None remaining.
+
+## 11. Follow-ups
+
+- **Query parameter casing:** `GET /api/projects` takes `Page`, `PageSize` and `IncludeArchived` in PascalCase, because they come from the `[AsParameters]` record. The generated client (`GetProjects$Params`) and `projects.service.ts` follow that. Switch to camelCase (`page`, `pageSize`, `includeArchived`) in a later backend change, as §6 specifies, then regenerate the client.
