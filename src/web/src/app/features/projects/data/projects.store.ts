@@ -71,11 +71,14 @@ export class ProjectsStore {
   }
 
   async loadOne(projectId: string): Promise<void> {
+    const id = ++this.requestId;
     this.patch({ loading: true, error: null, selected: null });
     try {
       const selected = await firstValueFrom(this.service.get(projectId));
+      if (id !== this.requestId) return; // a newer load started; drop this one
       this.patch({ selected, loading: false });
     } catch (err) {
+      if (id !== this.requestId) return;
       this.patch({ error: toProblemDetails(err), loading: false });
     }
   }

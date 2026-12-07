@@ -140,6 +140,23 @@ describe('ProjectsStore', () => {
       expect(store.selected()).toBeNull();
       expect(store.error()?.status).toBe(404);
     });
+
+    it('ignores a stale response when a newer loadOne has started', async () => {
+      const first = new Subject<ProjectDto>();
+      const second = new Subject<ProjectDto>();
+      service.get.mockReturnValueOnce(first).mockReturnValueOnce(second);
+
+      const a = store.loadOne('id-1');
+      const b = store.loadOne('id-2');
+      second.next(project({ id: 'id-2', name: 'Newer' }));
+      second.complete();
+      first.next(project({ id: 'id-1', name: 'Stale' }));
+      first.complete();
+      await Promise.all([a, b]);
+
+      expect(store.selected()?.name).toBe('Newer');
+      expect(store.loading()).toBe(false);
+    });
   });
 
   describe('create', () => {
