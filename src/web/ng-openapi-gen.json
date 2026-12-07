@@ -1,0 +1,7 @@
+{
+  "$schema": "node_modules/ng-openapi-gen/ng-openapi-gen-schema.json",
+  "input": "http://localhost:5008/openapi/v1.json",
+  "output": "src/app/core/api",
+  "services": true,
+  "promises": false
+}

@@ -1,4 +1,6 @@
 export const environment = {
   production: true,
-  apiBaseUrl: '/api',
+  // Origin of the API. '' = same origin. Generated client paths already
+  // start with /api, so never put '/api' here.
+  apiBaseUrl: '',
 };

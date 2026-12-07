@@ -85,6 +85,7 @@ src/web/
 │   │   ├── auth/
 │   │   ├── interceptors/
 │   │   ├── api/                 # generated OpenAPI client — do not edit
+│   │   ├── errors/              # ProblemDetails helpers (toProblemDetails, applyProblemToForm)
 │   │   └── layout/
 │   ├── shared/                  # presentational only, never calls the API
 │   │   ├── ui/

@@ -1,4 +1,6 @@
 export const environment = {
   production: false,
-  apiBaseUrl: 'https://localhost:7009',
+  // Origin of the API. '' = same origin, forwarded by proxy.conf.json in dev.
+  // Generated client paths already start with /api, so never put '/api' here.
+  apiBaseUrl: '',
 };
