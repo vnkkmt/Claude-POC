@@ -1,5 +1,7 @@
 import { Routes } from '@angular/router';
 
-// Each feature is lazy loaded, e.g.:
-// { path: 'projects', loadChildren: () => import('./features/projects/projects.routes') }
-export const routes: Routes = [];
+// Every feature is lazy loaded (src/web/CLAUDE.md).
+export const routes: Routes = [
+  { path: '', pathMatch: 'full', redirectTo: 'projects' },
+  { path: 'projects', loadChildren: () => import('./features/projects/projects.routes') },
+];
